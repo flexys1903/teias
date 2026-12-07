@@ -208,7 +208,7 @@ const safe = (fn, fb) => { try { return fn(); } catch { return fb; } };
 const CFG = {
   owner: 'KULLANICI_ADIN',   // GitHub kullanıcı adın
   repo: 'REPO_ADI',          // veri repon
-  token: 'ghp_xxxxxxxxxxxx'  // sadece bu repoya "Contents: read/write" izni olan token
+  token: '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'  // sadece bu repoya "Contents: read/write" izni olan token
 };
 const LOGO = 'https://media.licdn.com/dms/image/v2/D4D0BAQGDnoG146x9Ag/company-logo_200_200/company-logo_200_200/0/1683200119254?e=2147483647&v=beta&t=dGYaB1DTzCY3zLqzOMtRwTfLtkCd8Yi9iB2DZCn8z1E';
 const _saved = safe(() => JSON.parse(localStorage.getItem('x_gh_config') || sessionStorage.getItem('x_gh_config')), null);
