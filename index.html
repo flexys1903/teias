@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>X - Özel Ağ</title>
+<title>TEİAŞ - Özel Ağ</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{--bg-color:#f4f1ea;--card-bg:rgba(255,255,255,.88);--text-color:#1c1c1c;--muted-text:#65676b;--border-color:rgba(0,0,0,.1);--accent-color:#1d9bf0;--bg-image:none;--bg-overlay:rgba(244,241,234,.7)}
@@ -26,7 +26,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,.tab:focus-visib
 .btn-accent{background:var(--accent-color);color:#fff}
 .container{max-width:650px;margin:0 auto;min-height:100vh;border:0 solid var(--border-color);border-width:0 1px;background:var(--card-bg)}
 header{position:sticky;top:0;z-index:100;background:var(--card-bg);backdrop-filter:blur(12px);border-bottom:1px solid var(--border-color);padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:22px;font-weight:900;letter-spacing:-1px}
+.logo{font-size:22px;font-weight:900;letter-spacing:-1px;display:flex;align-items:center;gap:8px}
+.logo img{height:28px;width:28px;border-radius:6px;object-fit:contain}
 .header-actions{display:flex;gap:6px;align-items:center}
 .icon-btn{background:none;border:none;color:var(--text-color);font-size:17px;cursor:pointer;padding:8px;border-radius:50%;width:36px;height:36px}
 .icon-btn:hover{background:var(--border-color)}
@@ -84,6 +85,10 @@ header{position:sticky;top:0;z-index:100;background:var(--card-bg);backdrop-filt
 .toast.err{background:#f4212e;color:#fff}
 #lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:10001;display:none;align-items:center;justify-content:center;cursor:zoom-out}
 #lightbox img{max-width:95%;max-height:95%;border-radius:8px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:10002;display:none;align-items:center;justify-content:center;padding:20px}
+.login-tabs{display:flex;gap:6px;margin-bottom:14px}
+.login-tabs button{flex:1;padding:8px;border-radius:16px;border:1px solid var(--border-color);background:transparent;color:var(--text-color);cursor:pointer;font-weight:600}
+.login-tabs button.on{background:var(--text-color);color:var(--bg-color)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -91,11 +96,11 @@ header{position:sticky;top:0;z-index:100;background:var(--card-bg);backdrop-filt
 
 <div id="loginScreen">
   <div class="login-box">
-    <h2>Özel Ağa Giriş</h2>
-    <div class="input-group"><label for="loginUser">Kullanıcı adın (admin için: utkus)</label><input type="text" id="loginUser" placeholder="örn: utkus" autocomplete="username"></div>
-    <div class="input-group"><label for="ghOwner">GitHub kullanıcı adı (repo sahibi)</label><input type="text" id="ghOwner" placeholder="örn: flexys1903"></div>
-    <div class="input-group"><label for="ghRepo">Repo adı</label><input type="text" id="ghRepo" placeholder="örn: bizim-x"></div>
-    <div class="input-group"><label for="ghToken">GitHub access token</label><input type="password" id="ghToken" placeholder="ghp_xxxxxxxxxxxx"></div>
+    <h2 style="display:flex;align-items:center;gap:8px"><img src="https://media.licdn.com/dms/image/v2/D4D0BAQGDnoG146x9Ag/company-logo_200_200/company-logo_200_200/0/1683200119254?e=2147483647&v=beta&t=dGYaB1DTzCY3zLqzOMtRwTfLtkCd8Yi9iB2DZCn8z1E" alt="TEİAŞ" style="height:28px;width:28px;border-radius:6px;object-fit:contain"> Özel Ağ</h2>
+    <div class="login-tabs"><button type="button" class="on" id="modeLogin">Giriş yap</button><button type="button" id="modeReg">Kayıt ol</button></div>
+    <div class="input-group"><label for="loginUser">Kullanıcı adı (harf, rakam, _)</label><input type="text" id="loginUser" maxlength="20" autocomplete="username"></div>
+    <div class="input-group"><label for="loginPass">Şifre (en az 6 karakter)</label><input type="password" id="loginPass" autocomplete="current-password"></div>
+    <div class="input-group" id="passRow2" style="display:none"><label for="loginPass2">Şifre (tekrar)</label><input type="password" id="loginPass2" autocomplete="new-password"></div>
     <label class="remember"><input type="checkbox" id="remember" checked> Bu cihazda beni hatırla</label>
     <button class="btn btn-accent" style="width:100%" id="loginBtn">Giriş yap</button>
   </div>
@@ -103,7 +108,7 @@ header{position:sticky;top:0;z-index:100;background:var(--card-bg);backdrop-filt
 
 <div class="bg-layer"><div class="container">
   <header>
-    <div class="logo">𝕏 <span style="font-size:12px;font-weight:400;color:var(--muted-text)" id="currentUserDisplay"></span></div>
+    <div class="logo"><img src="https://media.licdn.com/dms/image/v2/D4D0BAQGDnoG146x9Ag/company-logo_200_200/company-logo_200_200/0/1683200119254?e=2147483647&v=beta&t=dGYaB1DTzCY3zLqzOMtRwTfLtkCd8Yi9iB2DZCn8z1E" alt="TEİAŞ"> <span style="font-size:12px;font-weight:400;color:var(--muted-text);letter-spacing:0" id="currentUserDisplay"></span></div>
     <div class="header-actions">
       <button class="icon-btn" id="refreshBtn" title="Yenile" aria-label="Yenile"><i class="fas fa-sync-alt"></i></button>
       <button class="icon-btn" id="themeBtn" title="Tema ve arka plan" aria-label="Tema"><i class="fas fa-palette"></i></button>
@@ -120,6 +125,7 @@ header{position:sticky;top:0;z-index:100;background:var(--card-bg);backdrop-filt
       <span class="theme-chip" data-theme-set="dark" style="background:#000;color:#fff">Koyu</span>
       <label class="theme-chip" style="background:var(--accent-color);color:#fff"><i class="fas fa-image"></i> Galeriden arka plan<input type="file" accept="image/*" id="bgInput" hidden></label>
       <span class="theme-chip" id="clearBg">Arka planı sıfırla</span>
+      <div id="memberList" style="flex-basis:100%"></div>
     </div>
   </div>
 
@@ -151,24 +157,37 @@ header{position:sticky;top:0;z-index:100;background:var(--card-bg);backdrop-filt
   </div>
 </div></div>
 
+<div id="adminModal" class="modal"><div class="login-box">
+  <h2>Admin'e geçmek ister misiniz?</h2>
+  <p style="font-size:13px;color:var(--muted-text);margin-bottom:12px">Repo sahibinin GitHub token'ını gir. Token doğrulanırsa admin yetkisi açılır.</p>
+  <div class="input-group"><label for="adminToken">Admin token</label><input type="password" id="adminToken" placeholder="ghp_xxxxxxxxxxxx"></div>
+  <div style="display:flex;gap:8px"><button class="btn btn-accent" id="adminYes" style="flex:1">Evet, geç</button><button class="btn" id="adminNo" style="flex:1">Vazgeç</button></div>
+</div></div>
 <div id="lightbox"><img alt=""></div>
 <div id="toasts" aria-live="polite"></div>
 
 <script>
 const $ = id => document.getElementById(id);
-const ADMINS = ['utkus'];
 const POLL_MS = 30000;
 const store = () => localStorage.getItem('x_gh_config') ? localStorage : sessionStorage;
 const safe = (fn, fb) => { try { return fn(); } catch { return fb; } };
 
-let config = safe(() => JSON.parse(localStorage.getItem('x_gh_config') || sessionStorage.getItem('x_gh_config')), null);
-let db = { posts: [], messages: [] };
+/* ===== AYARLAR: sadece buraya bir kez yaz, üyelerden hiçbir şey istenmez ===== */
+const CFG = {
+  owner: 'KULLANICI_ADIN',   // GitHub kullanıcı adın
+  repo: 'REPO_ADI',          // veri repon
+  token: 'ghp_xxxxxxxxxxxx'  // sadece bu repoya "Contents: read/write" izni olan token
+};
+const _saved = safe(() => JSON.parse(localStorage.getItem('x_gh_config') || sessionStorage.getItem('x_gh_config')), null);
+let config = _saved ? { owner: CFG.owner, repo: CFG.repo, token: CFG.token, ..._saved } : null;
+let db = { posts: [], messages: [], users: {} };
 let sha = '', pendingImg = null, tab = 'feed', query = '';
 const openComments = new Set(), editing = new Set();
 
 /* ---------- Yardımcılar ---------- */
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const isAdmin = () => config && ADMINS.includes(config.user);
+const isAdmin = () => !!(config && config.admin);
+const isAdminUser = u => !!(db.users[u] && db.users[u].admin);
 const safeUrl = u => /^https:\/\//.test(u || '') ? esc(u) : '';
 const hue = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
 const avatar = u => `<div class="avatar" style="background:hsl(${hue(u)} 55% 42%)">${esc(u[0].toUpperCase())}</div>`;
@@ -225,13 +244,13 @@ const api = (path, opts = {}) => fetch(`https://api.github.com/repos/${config.ow
 
 async function pull(silent) {
   const res = await api(`data.json?t=${Date.now()}`);
-  if (res.status === 404) { sha = ''; db = { posts: [], messages: [] }; return; }
+  if (res.status === 404) { sha = ''; db = { posts: [], messages: [], users: {} }; return; }
   if (res.status === 401) throw new Error('Token geçersiz. Çıkış yapıp yeniden gir.');
   if (!res.ok) throw new Error('Veri çekilemedi. Repo adını ve token iznini kontrol et.');
   const j = await res.json();
   sha = j.sha;
   const d = JSON.parse(b64dec(j.content));
-  db = { posts: d.posts || [], messages: d.messages || [] };
+  db = { posts: d.posts || [], messages: d.messages || [], users: d.users || {} };
   db.posts.forEach(p => { p.likes ||= []; p.reposts ||= []; p.comments ||= []; p.saves ||= []; });
 }
 
@@ -264,20 +283,88 @@ async function uploadImage(dataUrl) {
 
 async function refresh(quiet) {
   const btn = $('refreshBtn'); btn.classList.add('spin');
-  try { await pull(); renderAll(); }
+  try { await pull(); const me = db.users[config.user]; if (me && me.banned) { toast('Hesabın engellendi.', true); setTimeout(logout, 1500); } renderAll(); }
   catch (e) { if (!quiet) $('postsList').innerHTML = `<div class="loader">Hata: ${esc(e.message)}</div>`; else toast(e.message, true); }
   btn.classList.remove('spin');
 }
 
 /* ---------- Giriş ---------- */
-function saveLogin() {
+let regMode = false;
+const sha256 = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+const rnd = () => [...crypto.getRandomValues(new Uint32Array(3))].map(n => n.toString(36)).join('');
+function setMode(r) {
+  regMode = r;
+  $('modeLogin').classList.toggle('on', !r); $('modeReg').classList.toggle('on', r);
+  $('passRow2').style.display = r ? 'block' : 'none';
+  $('loginBtn').textContent = r ? 'Kayıt ol' : 'Giriş yap';
+  $('loginPass').autocomplete = r ? 'new-password' : 'current-password';
+}
+
+async function saveLogin() {
   const user = $('loginUser').value.trim().toLowerCase().replace(/[^a-z0-9_]/g, '');
-  const owner = $('ghOwner').value.trim(), repo = $('ghRepo').value.trim(), token = $('ghToken').value.trim();
-  if (!user || !owner || !repo || !token) return toast('Tüm alanları doldur.', true);
-  config = { user, owner, repo, token };
+  const pass = $('loginPass').value;
+  if (/KULLANICI_ADIN|REPO_ADI|xxxx/.test(CFG.owner + CFG.repo + CFG.token)) return toast('Önce dosyanın başındaki CFG ayarlarını doldur.', true);
+  if (!user || !pass) return toast('Kullanıcı adı ve şifre gir.', true);
+  if (user.length < 3) return toast('Kullanıcı adı en az 3 karakter olmalı.', true);
+  if (regMode && pass.length < 6) return toast('Şifre en az 6 karakter olmalı.', true);
+  if (regMode && pass !== $('loginPass2').value) return toast('Şifreler aynı değil.', true);
+  const btn = $('loginBtn'); btn.disabled = true;
+  config = { user, owner: CFG.owner, repo: CFG.repo, token: CFG.token };
+  try {
+    await pull();
+    const u = db.users[user];
+    if (regMode) {
+      if (u) throw new Error('Bu kullanıcı adı alınmış.');
+      const salt = rnd(), hash = await sha256(salt + pass);
+      await commit(`Register ${user}`, d => {
+        if (d.users[user]) throw new Error('Bu kullanıcı adı alınmış.');
+        d.users[user] = { salt, hash, created: Date.now() };
+      });
+      toast('Kayıt tamamlandı, hoş geldin @' + user);
+    } else {
+      if (!u || u.hash !== await sha256(u.salt + pass)) throw new Error('Kullanıcı adı veya şifre hatalı.');
+      if (u.banned) throw new Error('Hesabın engellenmiş.');
+    }
+  } catch (e) { config = null; btn.disabled = false; return toast(e.message, true); }
+  btn.disabled = false;
   localStorage.removeItem('x_gh_config'); sessionStorage.removeItem('x_gh_config');
-  (($('remember').checked ? localStorage : sessionStorage)).setItem('x_gh_config', JSON.stringify(config));
+  (($('remember').checked ? localStorage : sessionStorage)).setItem('x_gh_config', JSON.stringify({ user }));
   initApp();
+}
+
+/* ---------- Gizli admin geçişi: Gri temaya 10 kez art arda dokun ---------- */
+let taps = 0, tapT;
+function greyTap() {
+  taps++; clearTimeout(tapT); tapT = setTimeout(() => taps = 0, 1500);
+  if (taps < 10) return;
+  taps = 0;
+  if (isAdmin()) return toast('Zaten adminsin.');
+  $('adminToken').value = ''; $('adminModal').style.display = 'flex'; $('adminToken').focus();
+}
+async function becomeAdmin() {
+  const t = $('adminToken').value.trim();
+  if (!t) return toast('Token gir.', true);
+  const btn = $('adminYes'); btn.disabled = true;
+  try {
+    const r = await fetch(`https://api.github.com/repos/${config.owner}/${config.repo}`, { headers: { 'Authorization': `token ${t}` } });
+    const j = await r.json();
+    if (!r.ok || !(j.permissions && j.permissions.admin)) throw new Error('Bu token repo sahibi yetkisine sahip değil.');
+    config.token = t; config.admin = true;
+    safe(() => store().setItem('x_gh_config', JSON.stringify(config)));
+    await commit('Admin ' + config.user, d => { if (d.users[config.user]) d.users[config.user].admin = true; });
+    $('adminModal').style.display = 'none';
+    $('currentUserDisplay').innerHTML = `@${esc(config.user)} <span class="admin-badge">ADMIN</span>`;
+    renderAll(); toast('Admin moduna geçtin.');
+  } catch (e) { toast(e.message, true); }
+  btn.disabled = false;
+}
+
+function renderMembers() {
+  const el = $('memberList'); if (!el) return;
+  if (!isAdmin()) { el.innerHTML = ''; return; }
+  const list = Object.entries(db.users);
+  el.innerHTML = `<div style="font-size:13px;font-weight:700;margin:10px 0 6px">Üyeler (${list.length})</div>` + list.map(([n, u]) =>
+    `<div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:4px 0;width:100%"><span>@${esc(n)}${u.admin ? ' <span class="admin-badge">ADMIN</span>' : ''}${u.banned ? ' (engelli)' : ''}</span>${(n === config.user || u.admin) ? '' : `<button class="btn" style="padding:3px 10px;font-size:12px" data-a="ban" data-name="${esc(n)}">${u.banned ? 'Engeli kaldır' : 'Engelle'}</button>`}</div>`).join('');
 }
 
 function logout() {
@@ -335,7 +422,7 @@ function renderPosts() {
       ${p.pinned ? '<div class="pin-label"><i class="fas fa-thumbtack"></i> Sabitlenmiş gönderi</div>' : ''}
       <div class="post-header">
         <div class="author-info">${avatar(p.author)}<div>
-          <span class="username">@${esc(p.author)}</span>${ADMINS.includes(p.author) ? '<span class="admin-badge">ADMIN</span>' : ''}
+          <span class="username">@${esc(p.author)}</span>${isAdminUser(p.author) ? '<span class="admin-badge">ADMIN</span>' : ''}
           <div class="timestamp" title="${esc(new Date(p.id).toLocaleString('tr-TR'))}">${ago(p.id)}</div></div></div>
         <div>
           ${isAdmin() ? `<button class="icon-btn" data-a="pin" data-id="${p.id}" title="Sabitle" aria-label="Sabitle"><i class="fas fa-thumbtack"></i></button>` : ''}
@@ -386,6 +473,7 @@ const actions = {
     const cid = Number(el.dataset.cid);
     act('Delete comment', d => { const p = findPost(d, id); if (p) p.comments = p.comments.filter(c => (cid ? c.id !== cid : c !== p.comments[0])); });
   },
+  ban: (id, el) => { const n = el.dataset.name; act('Ban toggle', d => { const u = d.users[n]; if (u && !u.admin) u.banned = !u.banned; }); },
   zoom: (id, el) => { $('lightbox').querySelector('img').src = el.src; $('lightbox').style.display = 'flex'; }
 };
 
@@ -447,7 +535,7 @@ async function sendMessage() {
 }
 
 /* ---------- Genel render ---------- */
-function renderAll() { renderPosts(); renderChat(); updateBadge(); }
+function renderAll() { renderPosts(); renderChat(); updateBadge(); renderMembers(); }
 
 /* ---------- Olaylar ---------- */
 document.addEventListener('click', e => {
@@ -463,6 +551,12 @@ document.addEventListener('keydown', e => {
 });
 $('lightbox').onclick = () => $('lightbox').style.display = 'none';
 $('loginBtn').onclick = saveLogin;
+$('modeLogin').onclick = () => setMode(false);
+$('modeReg').onclick = () => setMode(true);
+['loginUser', 'loginPass', 'loginPass2'].forEach(i => $(i).addEventListener('keydown', e => { if (e.key === 'Enter') saveLogin(); }));
+$('adminYes').onclick = becomeAdmin;
+$('adminNo').onclick = () => $('adminModal').style.display = 'none';
+$('adminToken').addEventListener('keydown', e => { if (e.key === 'Enter') becomeAdmin(); });
 $('refreshBtn').onclick = () => refresh();
 $('logoutBtn').onclick = logout;
 $('themeBtn').onclick = () => { const p = $('themePanel'); p.style.display = p.style.display === 'block' ? 'none' : 'block'; };
@@ -477,6 +571,7 @@ $('sendBtn').onclick = sendMessage;
 $('chatInput').onkeydown = e => { if (e.key === 'Enter') sendMessage(); };
 let st; $('searchInput').oninput = e => { clearTimeout(st); st = setTimeout(() => { query = e.target.value; renderPosts(); }, 200); };
 document.querySelectorAll('[data-theme-set]').forEach(c => c.onclick = () => {
+  if (c.dataset.themeSet === 'grey') greyTap(); else taps = 0;
   document.documentElement.setAttribute('data-theme', c.dataset.themeSet);
   safe(() => localStorage.setItem('x_theme', c.dataset.themeSet));
 });
